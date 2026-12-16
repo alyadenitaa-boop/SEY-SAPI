@@ -246,8 +246,8 @@ st.markdown(
 pages = [
     st.Page(
         "page1.py",
-        title="Home",
-        icon="🏠"
+        title="Market Overview",
+        icon="💹"
     ),
 
     st.Page(
