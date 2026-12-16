@@ -7,25 +7,25 @@ ANGGOTA = [
     {
         "nama": "Alya Ghaniya Denita",
         "nim": "021002405010",
-        "bagian": "Page 1: Beranda",
+        "bagian": "Page 1: Home",
         "foto": "alya.jpeg"
     },
     {
         "nama": "Nasywa Amalia",
         "nim": "021002405025",
-        "bagian": "Page 2: Data & grafik",
+        "bagian": "Page 2: Data & Charts",
         "foto": "nasywa.jpeg"
     },
     {
         "nama": "Faghifari Algebra Santoso",
         "nim": "021002405028",
-        "bagian": "Page 3: Bandingkan",
+        "bagian": "Page 3: Data Comparison",
         "foto": "gibran.jpeg"
     },
     {
         "nama": "Abid Izzan Bahrillana",
         "nim": "021002405029",
-        "bagian": "Page 4: Profil anggota",
+        "bagian": "Page 4: Member Profile",
         "foto": "izzan.jpeg"
     },
 ]
