@@ -8,5 +8,4 @@ Kami dari Kelompok SEY-SAPI dengan anggota:
 4. [Muhammad Abid Izzan Bahrillana](https://github.com/biddzann)
 
 ## Streamlit Application
-[[[Indonesia Economic Landscape – SEY-SAPI](https://seysapi-vknspqv8l3kwoup5vdfclk.streamlit.app)
-](https://indonesia-economic-landscape.streamlit.app)](https://indonesia-economic-landscape.streamlit.app)
+https://indonesia-economic-landscape.streamlit.app
