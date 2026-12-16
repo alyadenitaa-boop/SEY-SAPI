@@ -7,7 +7,7 @@ ANGGOTA = [
     {
         "nama": "Alya Ghaniya Denita",
         "nim": "021002405010",
-        "bagian": "Page 1: Home",
+        "bagian": "Page 1: Market Overview",
         "foto": "alya.jpeg"
     },
     {
