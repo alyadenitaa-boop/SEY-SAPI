@@ -8,7 +8,7 @@ ANGGOTA = [
         "nama": "Alya Ghaniya Denita",
         "nim": "021002405010",
         "bagian": "Page 1: Beranda",
-        "foto": "alya1.jpeg"
+        "foto": "alya.jpeg"
     },
     {
         "nama": "Nasywa Amalia",
