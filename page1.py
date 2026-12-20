@@ -65,11 +65,13 @@ for kolom, nama in zip(st.columns(4), ["IHSG", "S&P 500", "BTC", "ETH"]):
             st.metric(nama, format_harga(nama, akhir), persen((akhir / awal - 1) * 100))
 
 
-st.subheader("IHSG dan Bitcoin, 30 hari terakhir")
-st.caption("Indeks awal = 100, supaya dua aset beda skala bisa dibandingkan.")
-a, b = riwayat("IHSG", 30), riwayat("BTC", 30)
+st.subheader("IHSG and Bitcoin: Last 30 Days")
+st.caption("Initial index = 100, allowing two assets with different scales to be compared.")
+
+a, b = history("IHSG", 30), history("BTC", 30)
+
 if a.empty or b.empty:
-    st.warning("Data belum bisa diambil. Cek koneksi internet, lalu muat ulang.")
+    st.warning("Data could not be retrieved. Please check your internet connection and refresh the data.")
 else:
     import plotly.graph_objects as go
 
