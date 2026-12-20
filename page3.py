@@ -3,7 +3,6 @@
 # vim:fenc=utf-8
 #
 # Copyleft © 2026 Anung <anung@trisakti.ac.id>
-# 2026-11-19 13:36
 # Distributed under terms of the MIT license.
 
 """Page 3: Market Performance Comparison."""
@@ -12,8 +11,22 @@ import pandas as pd
 import requests
 import streamlit as st
 import yfinance as yf
+import plotly.graph_objects as go
 
-NAVY, BIRU, BRICK, CREAM = "#344054", "#C76F91", "#A8432F", "#FFFBF0"
+
+# =========================================================
+# 1. COLOR PALETTE
+# =========================================================
+
+NAVY = "#344054"
+PINK = "#C76F91"
+BRICK = "#A8432F"
+CREAM = "#FFFBF0"
+
+
+# =========================================================
+# 2. ASSET CONFIGURATION
+# =========================================================
 
 INDEKS = {
     "IHSG": "^JKSE",
@@ -31,25 +44,33 @@ KRIPTO = {
 
 
 # =========================================================
-# 1. DATA RETRIEVAL
+# 3. DATA RETRIEVAL
 # =========================================================
 
 @st.cache_data(ttl=60)
 def riwayat(nama, hari=30):
-    """Retrieve daily asset prices.
-    Columns: date, price.
-    Stock indices from Yahoo Finance and cryptocurrencies
-    from CoinGecko (USD).
+    """
+    Retrieve daily asset prices.
+
+    Stock indices: Yahoo Finance.
+    Cryptocurrencies: CoinGecko (USD).
     """
 
     try:
+
         if nama in INDEKS:
 
             df = yf.Ticker(INDEKS[nama]).history(
                 period=f"{hari + 10}d"
             )
 
-            df = df["Close"].dropna().tail(hari).reset_index()
+            df = (
+                df["Close"]
+                .dropna()
+                .tail(hari)
+                .reset_index()
+            )
+
             df.columns = ["date", "price"]
 
             df["date"] = pd.to_datetime(
@@ -63,7 +84,7 @@ def riwayat(nama, hari=30):
             f"coins/{KRIPTO[nama]}/market_chart"
         )
 
-        r = requests.get(
+        response = requests.get(
             url,
             params={
                 "vs_currency": "usd",
@@ -73,10 +94,10 @@ def riwayat(nama, hari=30):
             timeout=15
         )
 
-        r.raise_for_status()
+        response.raise_for_status()
 
         df = pd.DataFrame(
-            r.json()["prices"],
+            response.json()["prices"],
             columns=["date", "price"]
         )
 
@@ -87,11 +108,13 @@ def riwayat(nama, hari=30):
         return df
 
     except Exception:
-        return pd.DataFrame(columns=["date", "price"])
+        return pd.DataFrame(
+            columns=["date", "price"]
+        )
 
 
 # =========================================================
-# 2. FORMATTING FUNCTIONS
+# 4. FORMATTING FUNCTIONS
 # =========================================================
 
 def format_harga(nama, nilai):
@@ -108,7 +131,11 @@ def format_harga(nama, nilai):
         .replace("X", ".")
     )
 
-    return text if nama in INDEKS else f"US$ {text}"
+    return (
+        text
+        if nama in INDEKS
+        else f"US$ {text}"
+    )
 
 
 def persen(x):
@@ -116,7 +143,7 @@ def persen(x):
 
 
 # =========================================================
-# 3. PAGE TITLE
+# 5. PAGE TITLE
 # =========================================================
 
 st.title("Market Performance Comparison")
@@ -124,8 +151,8 @@ st.title("Market Performance Comparison")
 st.markdown(
     """
     <p style="color:#344054;">
-    Compare the performance of stock indices and cryptocurrencies
-    across different periods.
+    Compare the performance of stock indices and
+    cryptocurrencies across different periods.
     </p>
     """,
     unsafe_allow_html=True
@@ -133,7 +160,7 @@ st.markdown(
 
 
 # =========================================================
-# 4. CUSTOM CSS
+# 6. CUSTOM CSS
 # =========================================================
 
 st.markdown(
@@ -167,7 +194,7 @@ st.markdown(
 
 
 # =========================================================
-# 5. FILTERS
+# 7. FILTERS
 # =========================================================
 
 hari = st.select_slider(
@@ -190,7 +217,7 @@ pilih_kripto = st.multiselect(
 
 
 # =========================================================
-# 6. DATA PROCESSING
+# 8. DATA PROCESSING
 # =========================================================
 
 baris = []
@@ -220,21 +247,20 @@ hasil = pd.DataFrame(baris)
 if hasil.empty:
 
     st.info(
-        "Please select at least one asset or check your internet connection."
+        "Please select at least one asset "
+        "or check your internet connection."
     )
 
     st.stop()
 
 
 # =========================================================
-# 7. BAR CHART
+# 9. BAR CHART
 # =========================================================
-
-import plotly.graph_objects as go
 
 warna = [
     BRICK if r < 0 else (
-        NAVY if k == "Stock Index" else BIRU
+        NAVY if k == "Stock Index" else PINK
     )
     for r, k in zip(
         hasil["return"],
@@ -248,7 +274,10 @@ fig = go.Figure(
         x=hasil["asset"],
         y=hasil["return"],
         marker_color=warna,
-        text=[persen(r) for r in hasil["return"]],
+        text=[
+            persen(r)
+            for r in hasil["return"]
+        ],
         textposition="outside",
         textfont=dict(color=NAVY)
     )
@@ -257,7 +286,12 @@ fig = go.Figure(
 
 fig.update_layout(
     height=380,
-    margin=dict(l=0, r=0, t=20, b=0),
+    margin=dict(
+        l=0,
+        r=0,
+        t=20,
+        b=0
+    ),
     plot_bgcolor=CREAM,
     paper_bgcolor="rgba(0,0,0,0)",
     font=dict(color=NAVY),
@@ -291,7 +325,7 @@ st.caption(
 
 
 # =========================================================
-# 8. PERFORMANCE SUMMARY
+# 10. PERFORMANCE SUMMARY
 # =========================================================
 
 rata = hasil.groupby("category")["return"].mean()
