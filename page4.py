@@ -1,3 +1,4 @@
+
 """Page 4: Member Profile."""
 
 import streamlit as st
@@ -28,6 +29,18 @@ ANGGOTA = [
         "foto": "izzan.jpeg"
     },
 ]
+
+# ==================================================
+# PAGE SPACING
+# ==================================================
+
+st.html("""
+<style>
+    .block-container {
+        padding-top: 2rem !important;
+    }
+</style>
+""")
 
 # ==================================================
 # HEADER
@@ -88,7 +101,7 @@ st.html("""
         margin-top: 0;
         margin-bottom: 22px;
     ">
-        Why SEY-SAPI⁉️
+        Why SEY-SAPI?
     </h3>
 
     <h4 style="
@@ -99,8 +112,8 @@ st.html("""
         font-weight: 700;
         margin-bottom: 22px;
     ">
-        🔍 Statistical Exploration of Yearly Economic──
-        Sectoral Analysis, Performance, and Insights 🔍
+        Statistical Exploration of Yearly Economic and Financial Trends
+        – Sectoral Analysis, Performance, and Insights
     </h4>
 
     <p style="
