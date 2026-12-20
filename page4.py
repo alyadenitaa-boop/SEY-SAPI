@@ -101,6 +101,7 @@ st.html("""
         margin-bottom: 22px;
     ">
         Statistical Exploration of Yearly Economic── ⋆⋅☆⋅⋆ ──
+        
         Sectoral Analysis, Performance, and Insights 🔍
     </h4>
 
