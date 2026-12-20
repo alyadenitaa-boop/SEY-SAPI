@@ -1,5 +1,5 @@
 
-"""Page 4: Profil anggota. Ubah daftar ANGGOTA di bawah ini."""
+"""Page 4: Member Profile."""
 
 import streamlit as st
 
@@ -7,7 +7,7 @@ ANGGOTA = [
     {
         "nama": "Alya Ghaniya Denita",
         "nim": "021002405010",
-        "bagian": "Page 1: Market Overview",
+        "bagian": "Page 1: Home & Market Overview",
         "foto": "alya.jpeg"
     },
     {
@@ -36,9 +36,12 @@ ANGGOTA = [
 
 st.title("Meet Our Team!")
 
-st.caption("Kelompok 3 | 4 Members")
+st.caption("Group 3 | 4 Members")
 
+# ==================================================
 # SLOGAN
+# ==================================================
+
 st.markdown(
     """
     <div style="
@@ -65,8 +68,74 @@ st.markdown(
 )
 
 # ==================================================
+# WHY SEY-SAPI?
+# ==================================================
+
+st.markdown(
+    """
+    <div style="
+        background-color:#FFF8F2;
+        border:1px solid #F0D8DF;
+        border-radius:15px;
+        padding:25px 30px;
+        margin:10px 0 30px 0;
+    ">
+        <h3 style="
+            color:#C76F91;
+            text-align:center;
+            margin-top:0;
+            margin-bottom:15px;
+        ">
+            Why SEY-SAPI?
+        </h3>
+
+        <h4 style="
+            color:#344054;
+            text-align:center;
+            font-size:20px;
+            line-height:1.5;
+            margin-bottom:18px;
+        ">
+            Statistical Exploration of Yearly Economic and Financial Trends
+            – Sectoral Analysis, Performance, and Insights
+        </h4>
+
+        <p style="
+            color:#475467;
+            text-align:justify;
+            font-size:15px;
+            line-height:1.8;
+        ">
+            SEY-SAPI represents our team's approach to exploring
+            economic and financial trends through statistical analysis.
+            The name reflects our focus on understanding yearly economic
+            developments, examining sectoral performance, and uncovering
+            meaningful insights from data.
+        </p>
+
+        <p style="
+            color:#475467;
+            text-align:justify;
+            font-size:15px;
+            line-height:1.8;
+            margin-bottom:0;
+        ">
+            More than just a repository name, SEY-SAPI represents our
+            shared commitment to transforming data into meaningful
+            information. Through this project, we aim to present
+            Indonesia's economic landscape in a structured, informative,
+            and accessible way.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# ==================================================
 # TEAM MEMBERS
 # ==================================================
+
+st.subheader("The People Behind the Project")
 
 for kolom, a in zip(st.columns(4), ANGGOTA):
 
@@ -105,7 +174,7 @@ for kolom, a in zip(st.columns(4), ANGGOTA):
             f"""
             <div style="text-align:center">
                 <b>{a['nama']}</b><br>
-                <small>NIM {a['nim']}</small>
+                <small>Student ID: {a['nim']}</small>
             </div>
             """,
             unsafe_allow_html=True,
