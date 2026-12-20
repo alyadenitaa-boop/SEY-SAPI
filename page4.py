@@ -7,25 +7,25 @@ ANGGOTA = [
     {
         "nama": "Alya Ghaniya Denita",
         "nim": "021002405010",
-        "bagian": "Page 1: Home & Market Overview",
+        "bagian": "Page 1 & 2: Home & Market Overview",
         "foto": "alya.jpeg"
     },
     {
         "nama": "Nasywa Amalia",
         "nim": "021002405025",
-        "bagian": "Page 2: Data & Charts",
+        "bagian": "Page 3: Data & Charts",
         "foto": "nasywa.jpeg"
     },
     {
         "nama": "Faghifari Algebra Santoso",
         "nim": "021002405028",
-        "bagian": "Page 3: Data Comparison",
+        "bagian": "Page 4: Data Comparison",
         "foto": "gibran.jpeg"
     },
     {
         "nama": "Abid Izzan Bahrillana",
         "nim": "021002405029",
-        "bagian": "Page 4: Member Profile",
+        "bagian": "Page 5: Member Profile",
         "foto": "izzan.jpeg"
     },
 ]
