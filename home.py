@@ -17,7 +17,6 @@ BORDER = "#D9CFB4"
 
 # =========================================================
 # 2. HTML RENDERER
-# IMPORTANT: NO HEIGHT PARAMETER
 # =========================================================
 
 def render_html(content):
@@ -59,6 +58,8 @@ render_html("""
     --muted: #89909B;
     --border: #D9CFB4;
 }
+
+/* GENERAL */
 
 .stApp {
     background-color: var(--cream);
@@ -180,6 +181,33 @@ render_html("""
     margin-bottom: 23px;
 }
 
+/* ABOUT US - EQUAL HEIGHT CARDS */
+
+.about-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    height: 494px;
+    min-height: 494px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 16px rgba(52,64,84,.035);
+}
+
+.about-card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.about-card p {
+    color: #737D8B;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
 /* CONTENT CARDS */
 
 .content-card {
@@ -188,6 +216,7 @@ render_html("""
     border-radius: 15px;
     padding: 25px;
     height: 100%;
+    box-sizing: border-box;
     box-shadow: 0 4px 16px rgba(52,64,84,.035);
 }
 
@@ -214,6 +243,7 @@ render_html("""
     padding: 23px;
     min-height: 205px;
     height: 100%;
+    box-sizing: border-box;
     box-shadow: 0 4px 16px rgba(52,64,84,.035);
     transition: all .25s ease;
 }
@@ -284,6 +314,7 @@ render_html("""
     padding: 23px;
     min-height: 175px;
     height: 100%;
+    box-sizing: border-box;
 }
 
 .user-icon {
@@ -390,6 +421,11 @@ hr {
         font-size: 23px;
     }
 
+    .about-card {
+        height: auto;
+        min-height: auto;
+    }
+
     .content-card,
     .feature-card,
     .user-card {
@@ -461,12 +497,15 @@ render_html("""
 </div>
 """)
 
-col1, col2 = st.columns([1.3, 1])
+col1, col2 = st.columns([1.3, 1], gap="medium")
 
 with col1:
+
     render_html("""
-    <div class="content-card">
+    <div class="about-card">
+
         <h3>Our Background</h3>
+
         <p>
         Economic developments influence various aspects
         of society, from financial markets and investment
@@ -482,13 +521,17 @@ with col1:
         information and presents it in a more accessible
         and visual way.
         </p>
+
     </div>
     """)
 
 with col2:
+
     render_html("""
-    <div class="content-card">
+    <div class="about-card">
+
         <h3>Our Purpose</h3>
+
         <p>
         Indonesia Economic Landscape was developed as
         a platform to explore economic and market
@@ -500,6 +543,7 @@ with col2:
         develop a better understanding of financial data
         through an interactive digital environment.
         </p>
+
     </div>
     """)
 
@@ -524,7 +568,9 @@ render_html("""
 </div>
 
 <div class="content-card">
+
     <h3>Explore Economic Information in One Platform</h3>
+
     <p>
     Indonesia Economic Landscape is an interactive platform
     designed to present economic and financial market
@@ -543,6 +589,7 @@ render_html("""
     more understandable and useful for learning,
     observation, and preliminary analysis.
     </p>
+
 </div>
 """)
 
@@ -612,7 +659,7 @@ features = [
     }
 ]
 
-cols = st.columns(2)
+cols = st.columns(2, gap="medium")
 
 for i, feature in enumerate(features):
 
@@ -688,8 +735,11 @@ for title, description in advantages:
 
     render_html(f"""
     <div class="advantage">
+
         <h4>✓ &nbsp; {title}</h4>
+
         <p>{description}</p>
+
     </div>
     """)
 
@@ -738,7 +788,7 @@ users = [
     )
 ]
 
-cols = st.columns(2)
+cols = st.columns(2, gap="medium")
 
 for i, user in enumerate(users):
 
