@@ -1,6 +1,5 @@
 
 import streamlit as st
-import textwrap
 
 
 # =========================================================
@@ -9,11 +8,8 @@ import textwrap
 
 PINK = "#C76F91"
 PINK_DARK = "#AE5D7E"
-PINK_LIGHT = "#E8C6D2"
-
 CREAM = "#F6EFDD"
 IVORY = "#FFFBF0"
-
 NAVY = "#344054"
 MUTED = "#89909B"
 BORDER = "#D9CFB4"
@@ -21,11 +17,11 @@ BORDER = "#D9CFB4"
 
 # =========================================================
 # 2. HTML RENDERER
+# IMPORTANT: NO HEIGHT PARAMETER
 # =========================================================
 
-def render_html(content, height=None):
-    """Render HTML directly using Streamlit's HTML renderer."""
-    st.html(textwrap.dedent(content).strip(), height=height)
+def render_html(content):
+    st.html(content)
 
 
 # =========================================================
@@ -41,46 +37,43 @@ def navigate_to(page):
         "Member Profile": "page4.py"
     }
 
-    target = routes.get(page)
-
-    if target:
-        st.switch_page(target)
+    if page in routes:
+        st.switch_page(routes[page])
 
 
 # =========================================================
-# 4. GLOBAL CSS
+# 4. CUSTOM CSS
 # =========================================================
 
-render_html(f"""
+render_html("""
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
-:root {{
-    --pink: {PINK};
-    --pink-dark: {PINK_DARK};
-    --pink-light: {PINK_LIGHT};
-    --cream: {CREAM};
-    --ivory: {IVORY};
-    --navy: {NAVY};
-    --muted: {MUTED};
-    --border: {BORDER};
-}}
+:root {
+    --pink: #C76F91;
+    --pink-dark: #AE5D7E;
+    --cream: #F6EFDD;
+    --ivory: #FFFBF0;
+    --navy: #344054;
+    --muted: #89909B;
+    --border: #D9CFB4;
+}
 
-.stApp {{
+.stApp {
     background-color: var(--cream);
     font-family: 'DM Sans', sans-serif;
-}}
+}
 
-.block-container {{
+.block-container {
     max-width: 1200px;
     padding-top: 2rem;
     padding-bottom: 3rem;
-}}
+}
 
 /* HERO */
 
-.hero {{
+.hero {
     background: linear-gradient(
         120deg,
         #344054 0%,
@@ -93,9 +86,9 @@ render_html(f"""
     position: relative;
     overflow: hidden;
     margin-bottom: 20px;
-}}
+}
 
-.hero::before {{
+.hero::before {
     content: "";
     position: absolute;
     width: 300px;
@@ -107,9 +100,9 @@ render_html(f"""
     box-shadow:
         0 0 0 35px rgba(255,255,255,.04),
         0 0 0 75px rgba(255,255,255,.035);
-}}
+}
 
-.hero-label {{
+.hero-label {
     color: #F4D8E2;
     font-size: 11px;
     font-weight: 800;
@@ -117,9 +110,9 @@ render_html(f"""
     margin-bottom: 22px;
     position: relative;
     z-index: 1;
-}}
+}
 
-.hero h1 {{
+.hero h1 {
     color: #FFFFFF !important;
     font-family: 'Manrope', sans-serif;
     font-size: clamp(32px, 5vw, 53px);
@@ -129,27 +122,27 @@ render_html(f"""
     margin: 0 0 14px;
     position: relative;
     z-index: 1;
-}}
+}
 
-.hero-subtitle {{
+.hero-subtitle {
     color: #F2C9D8;
     font-size: 20px;
     font-weight: 700;
     margin-bottom: 17px;
     position: relative;
     z-index: 1;
-}}
+}
 
-.hero-description {{
+.hero-description {
     color: #F5EAF0;
     font-size: 14px;
     line-height: 1.9;
     max-width: 650px;
     position: relative;
     z-index: 1;
-}}
+}
 
-.hero-tag {{
+.hero-tag {
     display: inline-block;
     background: rgba(255,255,255,.13);
     color: #FFFFFF;
@@ -160,61 +153,61 @@ render_html(f"""
     margin-top: 20px;
     position: relative;
     z-index: 1;
-}}
+}
 
-/* SECTION */
+/* SECTION HEADINGS */
 
-.section-label {{
+.section-label {
     color: var(--pink);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2.5px;
     margin-bottom: 9px;
-}}
+}
 
-.section-heading {{
+.section-heading {
     color: var(--navy);
     font-family: 'Manrope', sans-serif;
     font-size: 28px;
     font-weight: 800;
     margin-bottom: 10px;
-}}
+}
 
-.section-description {{
+.section-description {
     color: #737D8B;
     font-size: 14px;
     line-height: 1.85;
     margin-bottom: 23px;
-}}
+}
 
 /* CONTENT CARDS */
 
-.content-card {{
+.content-card {
     background: var(--ivory);
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 25px;
     height: 100%;
     box-shadow: 0 4px 16px rgba(52,64,84,.035);
-}}
+}
 
-.content-card h3 {{
+.content-card h3 {
     color: var(--navy);
     font-size: 17px;
     font-weight: 800;
     margin-bottom: 12px;
-}}
+}
 
-.content-card p {{
+.content-card p {
     color: #737D8B;
     font-size: 13px;
     line-height: 1.9;
     margin: 0;
-}}
+}
 
 /* FEATURE CARDS */
 
-.feature-card {{
+.feature-card {
     background: var(--ivory);
     border: 1px solid var(--border);
     border-radius: 15px;
@@ -223,98 +216,98 @@ render_html(f"""
     height: 100%;
     box-shadow: 0 4px 16px rgba(52,64,84,.035);
     transition: all .25s ease;
-}}
+}
 
-.feature-card:hover {{
+.feature-card:hover {
     border-color: var(--pink);
     transform: translateY(-3px);
     box-shadow: 0 8px 22px rgba(52,64,84,.08);
-}}
+}
 
-.feature-icon {{
+.feature-icon {
     width: 46px;
     height: 46px;
     background: #F0DDE4;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     border-radius: 12px;
     font-size: 22px;
     margin-bottom: 17px;
-}}
+}
 
-.feature-card h3 {{
+.feature-card h3 {
     color: var(--navy);
     font-size: 16px;
     font-weight: 800;
     margin-bottom: 9px;
-}}
+}
 
-.feature-card p {{
+.feature-card p {
     color: #737D8B;
     font-size: 13px;
     line-height: 1.75;
     margin: 0;
-}}
+}
 
 /* ADVANTAGES */
 
-.advantage {{
+.advantage {
     background: var(--ivory);
     border: 1px solid var(--border);
     border-left: 4px solid var(--pink);
     border-radius: 10px;
     padding: 19px 21px;
     margin-bottom: 12px;
-}}
+}
 
-.advantage h4 {{
+.advantage h4 {
     color: var(--navy);
     font-size: 15px;
     font-weight: 800;
     margin-bottom: 6px;
-}}
+}
 
-.advantage p {{
+.advantage p {
     color: #737D8B;
     font-size: 13px;
     line-height: 1.7;
     margin: 0;
-}}
+}
 
 /* USER CARDS */
 
-.user-card {{
+.user-card {
     background: var(--ivory);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 23px;
     min-height: 175px;
     height: 100%;
-}}
+}
 
-.user-icon {{
+.user-icon {
     font-size: 27px;
     margin-bottom: 12px;
-}}
+}
 
-.user-card h3 {{
+.user-card h3 {
     color: var(--navy);
     font-size: 16px;
     font-weight: 800;
     margin-bottom: 8px;
-}}
+}
 
-.user-card p {{
+.user-card p {
     color: #737D8B;
     font-size: 13px;
     line-height: 1.75;
     margin: 0;
-}}
+}
 
 /* CTA */
 
-.cta {{
+.cta {
     background: linear-gradient(
         120deg,
         #344054,
@@ -325,27 +318,27 @@ render_html(f"""
     border-radius: 18px;
     text-align: center;
     margin-top: 25px;
-}}
+}
 
-.cta h2 {{
+.cta h2 {
     color: #FFFFFF !important;
     font-family: 'Manrope', sans-serif;
     font-size: 27px;
     font-weight: 800;
     margin-bottom: 12px;
-}}
+}
 
-.cta p {{
+.cta p {
     color: #F5EAF0;
     font-size: 14px;
     line-height: 1.8;
     max-width: 650px;
     margin: auto;
-}}
+}
 
-/* STREAMLIT BUTTONS */
+/* BUTTONS */
 
-.stButton > button {{
+.stButton > button {
     background-color: var(--pink);
     color: #FFFFFF !important;
     border: 1px solid var(--pink);
@@ -353,59 +346,60 @@ render_html(f"""
     font-weight: 700;
     min-height: 42px;
     transition: .2s ease;
-}}
+}
 
-.stButton > button:hover {{
+.stButton > button:hover {
     background-color: var(--pink-dark);
     border-color: var(--pink-dark);
     color: #FFFFFF !important;
-}}
+}
 
 /* FOOTER */
 
-.footer {{
+.footer {
     text-align: center;
     padding: 28px 10px 5px;
     color: var(--muted);
     font-size: 12px;
     line-height: 1.9;
-}}
+}
 
-.footer b {{
+.footer b {
     color: var(--navy);
     letter-spacing: 1.5px;
-}}
+}
 
-hr {{
+hr {
     border-color: var(--border) !important;
-}}
+}
 
 /* RESPONSIVE */
 
-@media(max-width: 768px) {{
-    .hero {{
+@media(max-width: 768px) {
+
+    .hero {
         padding: 38px 25px;
         min-height: auto;
-    }}
+    }
 
-    .hero h1 {{
+    .hero h1 {
         font-size: 34px;
-    }}
+    }
 
-    .section-heading {{
+    .section-heading {
         font-size: 23px;
-    }}
+    }
 
     .content-card,
     .feature-card,
-    .user-card {{
+    .user-card {
         min-height: auto;
-    }}
+    }
 
-    .cta h2 {{
+    .cta h2 {
         font-size: 23px;
-    }}
-}}
+    }
+}
 
 </style>
 """)
@@ -417,6 +411,7 @@ hr {{
 
 render_html("""
 <div class="hero">
+
     <div class="hero-label">
         ECONOMIC DATA & ANALYTICS PLATFORM
     </div>
@@ -438,14 +433,11 @@ render_html("""
     <div class="hero-tag">
         DATA-DRIVEN PERSPECTIVES ON ECONOMIC DEVELOPMENT
     </div>
+
 </div>
 """)
 
-if st.button(
-    "Explore Dashboard →",
-    key="hero_explore",
-    type="primary"
-):
+if st.button("Explore Dashboard →", key="hero_explore"):
     navigate_to("Market Overview")
 
 st.write("")
@@ -582,7 +574,7 @@ features = [
         "icon": "📈",
         "title": "Market Overview",
         "description": (
-            "Explore the displayed market indicators, including "
+            "Explore displayed market indicators including "
             "IHSG, S&P 500, Bitcoin, and Ethereum. View market "
             "values, percentage changes, and available trends."
         ),
@@ -628,6 +620,7 @@ for i, feature in enumerate(features):
 
         render_html(f"""
         <div class="feature-card">
+
             <div class="feature-icon">
                 {feature['icon']}
             </div>
@@ -635,6 +628,7 @@ for i, feature in enumerate(features):
             <h3>{feature['title']}</h3>
 
             <p>{feature['description']}</p>
+
         </div>
         """)
 
@@ -752,9 +746,13 @@ for i, user in enumerate(users):
 
         render_html(f"""
         <div class="user-card">
+
             <div class="user-icon">{user[0]}</div>
+
             <h3>{user[1]}</h3>
+
             <p>{user[2]}</p>
+
         </div>
         """)
 
@@ -768,6 +766,7 @@ st.write("")
 
 render_html("""
 <div class="cta">
+
     <h2>Explore Indonesia Through Data.</h2>
 
     <p>
@@ -775,6 +774,7 @@ render_html("""
         discover visual patterns, and gain new perspectives
         through Indonesia Economic Landscape.
     </p>
+
 </div>
 """)
 
@@ -795,13 +795,21 @@ if st.button(
 
 render_html("""
 <div class="footer">
+
     <b>INDONESIA ECONOMIC LANDSCAPE</b>
+
     <br>
+
     Explore. Understand. Analyze.
+
     <br>
+
     An interactive platform for exploring
     economic and financial market information.
+
     <br><br>
+
     © 2026 Indonesia Economic Landscape
+
 </div>
 """)
