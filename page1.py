@@ -48,10 +48,10 @@ def format_harga(nama, nilai):
 def persen(x):
     return f"{x:+.2f}%".replace(".", ",")
 
-st.title("Pasar hari ini")
-st.caption("Indeks saham dan kripto. Data di-cache 60 detik.")
+st.title("Today's Market")
+st.caption("Stock market and cryptocurrency indices. Data is cached for 60 seconds.")
 
-if st.button("Muat ulang data"):
+if st.button("Refresh Data"):
     st.cache_data.clear()
     st.rerun()
 
