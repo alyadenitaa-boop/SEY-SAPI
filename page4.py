@@ -100,7 +100,7 @@ st.html("""
         font-weight: 700;
         margin-bottom: 22px;
     ">
-        Statistical Exploration of Yearly Economic and Financial Trends
+        Statistical Exploration of Yearly Economic and financial trends
         – Sectoral Analysis, Performance, and Insights
     </h4>
 
