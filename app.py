@@ -6,8 +6,8 @@
 # Distributed under terms of the MIT license.
 
 """
-Template source code tugas kelompok ELA6105
-Indeks & Kripto
+Indonesia Economic Landscape
+ELA6105 - Indeks & Kripto
 """
 
 import streamlit as st
@@ -17,7 +17,7 @@ import streamlit as st
 # ==========================================
 
 st.set_page_config(
-    page_title="Indeks & Kripto",
+    page_title="Indonesia Economic Landscape",
     page_icon="📈",
     layout="wide"
 )
@@ -52,7 +52,6 @@ st.markdown(
         color: {DARK_SLATE};
     }}
 
-    /* Main text */
     h1, h2, h3, h4, h5, h6,
     p, li, label, small,
     [data-testid="stMarkdownContainer"] {{
@@ -71,7 +70,10 @@ st.markdown(
         color: {CREAM} !important;
     }}
 
-    /* Top navigation */
+    /* ==============================
+       TOP NAVIGATION
+    ============================== */
+
     [data-testid="stTopNav"],
     [data-testid="stNavigation"] {{
         background-color: {ROSE_PINK};
@@ -173,7 +175,6 @@ st.markdown(
         fill: {WHITE} !important;
     }}
 
-    /* Multiselect dropdown */
     [data-baseweb="popover"] {{
         color: {DARK_SLATE};
     }}
@@ -244,15 +245,25 @@ st.markdown(
 # ==========================================
 
 pages = [
+
+    # HOME PAGE
+    st.Page(
+        "home.py",
+        title="Home",
+        icon="🏠",
+        default=True
+    ),
+
+    # EXISTING PAGES
     st.Page(
         "page1.py",
         title="Market Overview",
-        icon="💹"
+        icon="📈"
     ),
 
     st.Page(
         "page2.py",
-        title="Data & Charts",
+        title="Data and Charts",
         icon="📊"
     ),
 
