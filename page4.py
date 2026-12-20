@@ -89,7 +89,7 @@ st.html("""
         margin-top: 0;
         margin-bottom: 22px;
     ">
-        Why SEY-SAPI?
+        Why SEY-SAPI❓
     </h3>
 
     <h4 style="
@@ -100,8 +100,8 @@ st.html("""
         font-weight: 700;
         margin-bottom: 22px;
     ">
-        Statistical Exploration of Yearly Economic and Financial Trends
-        – Sectoral Analysis, Performance, and Insights
+        Statistical Exploration of Yearly Economic ─── · 
+        Sectoral Analysis, Performance, and Insights 🔎
     </h4>
 
     <p style="
