@@ -12,6 +12,7 @@ import requests
 import streamlit as st
 import yfinance as yf
 import plotly.graph_objects as go
+from io import BytesIO
 
 
 # =========================================================
@@ -144,7 +145,30 @@ def persen(x):
 
 
 # =========================================================
-# 5. PAGE TITLE
+# 5. DOWNLOAD FUNCTIONS
+# =========================================================
+
+def buat_excel(df):
+    output = BytesIO()
+
+    with pd.ExcelWriter(
+        output,
+        engine="openpyxl"
+    ) as writer:
+
+        df.to_excel(
+            writer,
+            sheet_name="Asset Price Data",
+            index=False
+        )
+
+    output.seek(0)
+
+    return output.getvalue()
+
+
+# =========================================================
+# 6. PAGE TITLE
 # =========================================================
 
 st.title("Asset Price Data and Charts")
@@ -156,7 +180,7 @@ st.caption(
 
 
 # =========================================================
-# 6. FILTERS
+# 7. FILTERS
 # =========================================================
 
 kiri, tengah, kanan = st.columns(3)
@@ -182,7 +206,7 @@ hari = kanan.select_slider(
 
 
 # =========================================================
-# 7. DATA PROCESSING
+# 8. DATA PROCESSING
 # =========================================================
 
 df = riwayat(aset, hari)
@@ -198,7 +222,7 @@ if df.empty:
 
 
 # =========================================================
-# 8. PERFORMANCE SUMMARY
+# 9. PERFORMANCE SUMMARY
 # =========================================================
 
 awal = df["price"].iloc[0]
@@ -223,7 +247,7 @@ c3.metric(
 
 
 # =========================================================
-# 9. PRICE TREND CHART
+# 10. PRICE TREND CHART
 # =========================================================
 
 fig = go.Figure()
@@ -276,22 +300,24 @@ st.plotly_chart(
 
 
 # =========================================================
-# 10. DATA TABLE & DOWNLOAD
+# 11. DATA TABLE
 # =========================================================
 
-with st.expander("View Data Table"):
+st.subheader("Historical Price Data")
 
-    tabel = (
-        df.assign(
-            date=df["date"].dt.strftime("%d %b %Y")
-        )
-        .rename(
-            columns={
-                "date": "Date",
-                "price": "Price"
-            }
-        )
+tabel = (
+    df.assign(
+        date=df["date"].dt.strftime("%d %b %Y")
     )
+    .rename(
+        columns={
+            "date": "Date",
+            "price": "Price"
+        }
+    )
+)
+
+with st.expander("View Data Table"):
 
     st.dataframe(
         tabel,
@@ -299,9 +325,62 @@ with st.expander("View Data Table"):
         use_container_width=True
     )
 
+
+# =========================================================
+# 12. DOWNLOAD OPTIONS
+# =========================================================
+
+st.subheader("Download Data")
+
+st.caption(
+    f"Download {aset} historical price data "
+    f"for the selected {hari}-day period."
+)
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+
     st.download_button(
-        "Download CSV",
-        tabel.to_csv(index=False).encode("utf-8"),
-        f"{aset}.csv",
-        "text/csv"
+        label="Download CSV",
+        data=tabel.to_csv(
+            index=False
+        ).encode("utf-8-sig"),
+        file_name=f"{aset}_{hari}_days.csv",
+        mime="text/csv",
+        use_container_width=True
     )
+
+with col2:
+
+    st.download_button(
+        label="Download Excel",
+        data=buat_excel(tabel),
+        file_name=f"{aset}_{hari}_days.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        use_container_width=True
+    )
+
+with col3:
+
+    try:
+
+        image_bytes = fig.to_image(
+            format="png",
+            width=1200,
+            height=600
+        )
+
+        st.download_button(
+            label="Download Chart (PNG)",
+            data=image_bytes,
+            file_name=f"{aset}_{hari}_days_chart.png",
+            mime="image/png",
+            use_container_width=True
+        )
+
+    except Exception:
+
+        st.caption(
+            "PNG export requires Kaleido support."
+        )
