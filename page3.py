@@ -12,6 +12,7 @@ import requests
 import streamlit as st
 import yfinance as yf
 import plotly.graph_objects as go
+from io import BytesIO
 
 
 # =========================================================
@@ -143,7 +144,30 @@ def persen(x):
 
 
 # =========================================================
-# 5. PAGE TITLE
+# 5. DOWNLOAD FUNCTIONS
+# =========================================================
+
+def buat_excel(df):
+    output = BytesIO()
+
+    with pd.ExcelWriter(
+        output,
+        engine="openpyxl"
+    ) as writer:
+
+        df.to_excel(
+            writer,
+            sheet_name="Performance Comparison",
+            index=False
+        )
+
+    output.seek(0)
+
+    return output.getvalue()
+
+
+# =========================================================
+# 6. PAGE TITLE
 # =========================================================
 
 st.title("Market Performance Comparison")
@@ -160,7 +184,7 @@ st.markdown(
 
 
 # =========================================================
-# 6. CUSTOM CSS
+# 7. CUSTOM CSS
 # =========================================================
 
 st.markdown(
@@ -194,7 +218,7 @@ st.markdown(
 
 
 # =========================================================
-# 7. FILTERS
+# 8. FILTERS
 # =========================================================
 
 hari = st.select_slider(
@@ -217,7 +241,7 @@ pilih_kripto = st.multiselect(
 
 
 # =========================================================
-# 8. DATA PROCESSING
+# 9. DATA PROCESSING
 # =========================================================
 
 baris = []
@@ -231,13 +255,19 @@ for nama, group in (
 
     if len(df) >= 2:
 
+        harga_awal = df["price"].iloc[0]
+        harga_akhir = df["price"].iloc[-1]
+
+        perubahan = (
+            (harga_akhir / harga_awal) - 1
+        ) * 100
+
         baris.append({
-            "asset": nama,
-            "category": group,
-            "return": (
-                df["price"].iloc[-1]
-                / df["price"].iloc[0] - 1
-            ) * 100
+            "Asset": nama,
+            "Category": group,
+            "Initial Price": harga_awal,
+            "Latest Price": harga_akhir,
+            "Percentage Change (%)": perubahan
         })
 
 
@@ -255,7 +285,7 @@ if hasil.empty:
 
 
 # =========================================================
-# 9. BAR CHART
+# 10. BAR CHART
 # =========================================================
 
 warna = [
@@ -263,20 +293,20 @@ warna = [
         NAVY if k == "Stock Index" else PINK
     )
     for r, k in zip(
-        hasil["return"],
-        hasil["category"]
+        hasil["Percentage Change (%)"],
+        hasil["Category"]
     )
 ]
 
 
 fig = go.Figure(
     go.Bar(
-        x=hasil["asset"],
-        y=hasil["return"],
+        x=hasil["Asset"],
+        y=hasil["Percentage Change (%)"],
         marker_color=warna,
         text=[
             persen(r)
-            for r in hasil["return"]
+            for r in hasil["Percentage Change (%)"]
         ],
         textposition="outside",
         textfont=dict(color=NAVY)
@@ -325,10 +355,12 @@ st.caption(
 
 
 # =========================================================
-# 10. PERFORMANCE SUMMARY
+# 11. PERFORMANCE SUMMARY
 # =========================================================
 
-rata = hasil.groupby("category")["return"].mean()
+rata = hasil.groupby("Category")[
+    "Percentage Change (%)"
+].mean()
 
 k1, k2, k3 = st.columns(3)
 
@@ -348,12 +380,110 @@ k2.metric(
 
 
 terburuk = hasil.loc[
-    hasil["return"].idxmin()
+    hasil["Percentage Change (%)"].idxmin()
 ]
 
 
 k3.metric(
     "Largest Decline",
-    terburuk["asset"],
-    persen(terburuk["return"])
+    terburuk["Asset"],
+    persen(terburuk["Percentage Change (%)"])
 )
+
+
+# =========================================================
+# 12. COMPARISON DATA TABLE
+# =========================================================
+
+st.subheader("Performance Comparison Data")
+
+tabel = hasil.copy()
+
+tabel["Initial Price"] = tabel.apply(
+    lambda row: format_harga(
+        row["Asset"],
+        row["Initial Price"]
+    ),
+    axis=1
+)
+
+tabel["Latest Price"] = tabel.apply(
+    lambda row: format_harga(
+        row["Asset"],
+        row["Latest Price"]
+    ),
+    axis=1
+)
+
+tabel["Percentage Change (%)"] = tabel[
+    "Percentage Change (%)"
+].apply(persen)
+
+st.dataframe(
+    tabel,
+    hide_index=True,
+    use_container_width=True
+)
+
+
+# =========================================================
+# 13. DOWNLOAD OPTIONS
+# =========================================================
+
+st.subheader("Download Comparison Results")
+
+st.caption(
+    "Download the comparison results based on "
+    "your selected assets and time period."
+)
+
+col1, col2, col3 = st.columns(3)
+
+
+with col1:
+
+    st.download_button(
+        label="Download CSV",
+        data=hasil.to_csv(
+            index=False
+        ).encode("utf-8-sig"),
+        file_name=f"market_comparison_{hari}_days.csv",
+        mime="text/csv",
+        use_container_width=True
+    )
+
+
+with col2:
+
+    st.download_button(
+        label="Download Excel",
+        data=buat_excel(hasil),
+        file_name=f"market_comparison_{hari}_days.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        use_container_width=True
+    )
+
+
+with col3:
+
+    try:
+
+        image_bytes = fig.to_image(
+            format="png",
+            width=1200,
+            height=600
+        )
+
+        st.download_button(
+            label="Download Chart (PNG)",
+            data=image_bytes,
+            file_name=f"market_comparison_{hari}_days.png",
+            mime="image/png",
+            use_container_width=True
+        )
+
+    except Exception:
+
+        st.caption(
+            "PNG export requires Kaleido support."
+        )
