@@ -73,38 +73,43 @@ st.markdown(
 
 st.html("""
 <div style="
-    background-color:#FFF8F2;
-    border:1px solid #F0D8DF;
-    border-radius:15px;
-    padding:25px 30px;
-    margin:10px 0 30px 0;
+    background: linear-gradient(135deg, #FFFBF0 0%, #FCE5EC 100%);
+    border: 1px solid #EBCAD5;
+    border-left: 6px solid #C76F91;
+    border-radius: 18px;
+    padding: 30px 38px;
+    margin: 10px 0 32px 0;
 ">
 
     <h3 style="
-        color:#C76F91;
-        text-align:center;
-        margin-top:0;
-        margin-bottom:15px;
+        color: #C76F91;
+        text-align: center;
+        font-size: 25px;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 22px;
     ">
         Why SEY-SAPI?
     </h3>
 
     <h4 style="
-        color:#344054;
-        text-align:center;
-        font-size:20px;
-        line-height:1.5;
-        margin-bottom:18px;
+        color: #344054;
+        text-align: center;
+        font-size: 21px;
+        line-height: 1.6;
+        font-weight: 700;
+        margin-bottom: 22px;
     ">
         Statistical Exploration of Yearly Economic and Financial Trends
         – Sectoral Analysis, Performance, and Insights
     </h4>
 
     <p style="
-        color:#475467;
-        text-align:justify;
-        font-size:15px;
-        line-height:1.8;
+        color: #475467;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+        margin-bottom: 16px;
     ">
         SEY-SAPI represents our team's approach to exploring
         economic and financial trends through statistical analysis.
@@ -114,11 +119,11 @@ st.html("""
     </p>
 
     <p style="
-        color:#475467;
-        text-align:justify;
-        font-size:15px;
-        line-height:1.8;
-        margin-bottom:0;
+        color: #475467;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+        margin-bottom: 0;
     ">
         More than just a repository name, SEY-SAPI represents our
         shared commitment to transforming data into meaningful
@@ -171,7 +176,7 @@ for kolom, a in zip(st.columns(4), ANGGOTA):
 
         st.markdown(
             f"""
-            <div style="text-align:center">
+            <div style="text-align:center; color:#344054;">
                 <b>{a['nama']}</b><br>
                 <small>Student ID: {a['nim']}</small>
             </div>
