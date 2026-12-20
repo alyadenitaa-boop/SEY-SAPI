@@ -1,4 +1,3 @@
-
 """Page 4: Member Profile."""
 
 import streamlit as st
