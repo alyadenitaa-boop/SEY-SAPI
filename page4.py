@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 ANGGOTA = [
     {
-        "nama": "Alya Ghaniya Denita",
+        "nama": "Alya Ghaniya Denita (Leader)",
         "nim": "021002405010",
         "bagian": "Page 1 & 2: Home & Market Overview",
         "foto": "alya.jpeg"
@@ -31,7 +31,7 @@ ANGGOTA = [
         "foto": "gibran.jpeg"
     },
     {
-        "nama": "Abid Izzan Bahrillana",
+        "nama": "Muhammad Abid Izzan Bahrillana",
         "nim": "021002405029",
         "bagian": "Page 5: Member Profile",
         "foto": "izzan.jpeg"
