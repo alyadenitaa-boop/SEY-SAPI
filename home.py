@@ -3,54 +3,53 @@ import streamlit as st
 import textwrap
 
 
-# ==================================================
+# =========================================================
 # 1. COLOR PALETTE
-# ==================================================
+# =========================================================
 
-ROSE_PINK = "#C76F91"
+PINK = "#C76F91"
 PINK_DARK = "#AE5D7E"
 PINK_LIGHT = "#E8C6D2"
 
 CREAM = "#F6EFDD"
-KARTU = "#FFFBF0"
+IVORY = "#FFFBF0"
 
-DARK_SLATE = "#344054"
+NAVY = "#344054"
 MUTED = "#89909B"
 BORDER = "#D9CFB4"
-WHITE = "#FFFFFF"
 
 
-# ==================================================
-# 2. HTML RENDER FUNCTION
-# ==================================================
+# =========================================================
+# 2. HTML RENDERER
+# =========================================================
 
-def render_html(content):
-    st.markdown(
-        textwrap.dedent(content).strip(),
-        unsafe_allow_html=True
-    )
+def render_html(content, height=None):
+    """Render HTML directly using Streamlit's HTML renderer."""
+    st.html(textwrap.dedent(content).strip(), height=height)
 
 
-# ==================================================
-# 3. NAVIGATION FUNCTION
-# ==================================================
+# =========================================================
+# 3. NAVIGATION
+# =========================================================
 
 def navigate_to(page):
 
-    page_routes = {
+    routes = {
         "Market Overview": "page1.py",
         "Data and Charts": "page2.py",
         "Data Comparison": "page3.py",
         "Member Profile": "page4.py"
     }
 
-    if page in page_routes:
-        st.switch_page(page_routes[page])
+    target = routes.get(page)
+
+    if target:
+        st.switch_page(target)
 
 
-# ==================================================
-# 4. CUSTOM CSS
-# ==================================================
+# =========================================================
+# 4. GLOBAL CSS
+# =========================================================
 
 render_html(f"""
 <style>
@@ -58,17 +57,15 @@ render_html(f"""
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {{
-    --pink: {ROSE_PINK};
+    --pink: {PINK};
     --pink-dark: {PINK_DARK};
     --pink-light: {PINK_LIGHT};
     --cream: {CREAM};
-    --surface: {KARTU};
-    --navy: {DARK_SLATE};
+    --ivory: {IVORY};
+    --navy: {NAVY};
     --muted: {MUTED};
     --border: {BORDER};
 }}
-
-/* GENERAL */
 
 .stApp {{
     background-color: var(--cream);
@@ -123,13 +120,13 @@ render_html(f"""
 }}
 
 .hero h1 {{
-    font-family: 'Manrope', sans-serif;
     color: #FFFFFF !important;
+    font-family: 'Manrope', sans-serif;
     font-size: clamp(32px, 5vw, 53px);
     font-weight: 800;
     line-height: 1.15;
     max-width: 700px;
-    margin: 0 0 14px 0;
+    margin: 0 0 14px;
     position: relative;
     z-index: 1;
 }}
@@ -165,7 +162,7 @@ render_html(f"""
     z-index: 1;
 }}
 
-/* SECTION HEADINGS */
+/* SECTION */
 
 .section-label {{
     color: var(--pink);
@@ -193,7 +190,7 @@ render_html(f"""
 /* CONTENT CARDS */
 
 .content-card {{
-    background: var(--surface);
+    background: var(--ivory);
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 25px;
@@ -218,14 +215,14 @@ render_html(f"""
 /* FEATURE CARDS */
 
 .feature-card {{
-    background: var(--surface);
+    background: var(--ivory);
     border: 1px solid var(--border);
     border-radius: 15px;
     padding: 23px;
     min-height: 205px;
     height: 100%;
     box-shadow: 0 4px 16px rgba(52,64,84,.035);
-    transition: .2s ease;
+    transition: all .25s ease;
 }}
 
 .feature-card:hover {{
@@ -238,10 +235,9 @@ render_html(f"""
     width: 46px;
     height: 46px;
     background: #F0DDE4;
-    color: #A44F73;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     border-radius: 12px;
     font-size: 22px;
     margin-bottom: 17px;
@@ -264,7 +260,7 @@ render_html(f"""
 /* ADVANTAGES */
 
 .advantage {{
-    background: var(--surface);
+    background: var(--ivory);
     border: 1px solid var(--border);
     border-left: 4px solid var(--pink);
     border-radius: 10px;
@@ -289,7 +285,7 @@ render_html(f"""
 /* USER CARDS */
 
 .user-card {{
-    background: var(--surface);
+    background: var(--ivory);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 23px;
@@ -347,7 +343,7 @@ render_html(f"""
     margin: auto;
 }}
 
-/* BUTTONS */
+/* STREAMLIT BUTTONS */
 
 .stButton > button {{
     background-color: var(--pink);
@@ -387,7 +383,6 @@ hr {{
 /* RESPONSIVE */
 
 @media(max-width: 768px) {{
-
     .hero {{
         padding: 38px 25px;
         min-height: auto;
@@ -416,20 +411,17 @@ hr {{
 """)
 
 
-# ==================================================
+# =========================================================
 # 5. HERO SECTION
-# ==================================================
+# =========================================================
 
 render_html("""
 <div class="hero">
-
     <div class="hero-label">
         ECONOMIC DATA & ANALYTICS PLATFORM
     </div>
 
-    <h1>
-        Indonesia Economic Landscape
-    </h1>
+    <h1>Indonesia Economic Landscape</h1>
 
     <div class="hero-subtitle">
         Explore. Understand. Analyze.
@@ -446,25 +438,26 @@ render_html("""
     <div class="hero-tag">
         DATA-DRIVEN PERSPECTIVES ON ECONOMIC DEVELOPMENT
     </div>
-
 </div>
 """)
 
-if st.button("Explore Dashboard →", key="hero_explore"):
+if st.button(
+    "Explore Dashboard →",
+    key="hero_explore",
+    type="primary"
+):
     navigate_to("Market Overview")
 
 st.write("")
 st.divider()
 
 
-# ==================================================
+# =========================================================
 # 6. ABOUT US
-# ==================================================
+# =========================================================
 
 render_html("""
-<div class="section-label">
-    01 — ABOUT US
-</div>
+<div class="section-label">01 — ABOUT US</div>
 
 <div class="section-heading">
     Understanding the Economy Through Data
@@ -522,14 +515,12 @@ st.write("")
 st.write("")
 
 
-# ==================================================
+# =========================================================
 # 7. APPLICATION OVERVIEW
-# ==================================================
+# =========================================================
 
 render_html("""
-<div class="section-label">
-    02 — APPLICATION OVERVIEW
-</div>
+<div class="section-label">02 — APPLICATION OVERVIEW</div>
 
 <div class="section-heading">
     What Is Indonesia Economic Landscape?
@@ -567,9 +558,9 @@ st.write("")
 st.write("")
 
 
-# ==================================================
+# =========================================================
 # 8. FEATURES & WHAT YOU CAN EXPLORE
-# ==================================================
+# =========================================================
 
 render_html("""
 <div class="section-label">
@@ -591,9 +582,9 @@ features = [
         "icon": "📈",
         "title": "Market Overview",
         "description": (
-            "Explore market indicators including IHSG, S&P 500, "
-            "Bitcoin, and Ethereum. View displayed market values, "
-            "percentage changes, and available market trends."
+            "Explore the displayed market indicators, including "
+            "IHSG, S&P 500, Bitcoin, and Ethereum. View market "
+            "values, percentage changes, and available trends."
         ),
         "page": "Market Overview"
     },
@@ -637,7 +628,6 @@ for i, feature in enumerate(features):
 
         render_html(f"""
         <div class="feature-card">
-
             <div class="feature-icon">
                 {feature['icon']}
             </div>
@@ -645,7 +635,6 @@ for i, feature in enumerate(features):
             <h3>{feature['title']}</h3>
 
             <p>{feature['description']}</p>
-
         </div>
         """)
 
@@ -661,14 +650,12 @@ st.write("")
 st.divider()
 
 
-# ==================================================
+# =========================================================
 # 9. KEY ADVANTAGES
-# ==================================================
+# =========================================================
 
 render_html("""
-<div class="section-label">
-    04 — KEY ADVANTAGES
-</div>
+<div class="section-label">04 — KEY ADVANTAGES</div>
 
 <div class="section-heading">
     Why Explore This Platform?
@@ -717,14 +704,12 @@ st.write("")
 st.divider()
 
 
-# ==================================================
+# =========================================================
 # 10. BENEFITS & TARGET USERS
-# ==================================================
+# =========================================================
 
 render_html("""
-<div class="section-label">
-    05 — BENEFITS & TARGET USERS
-</div>
+<div class="section-label">05 — BENEFITS & TARGET USERS</div>
 
 <div class="section-heading">
     Who Can Benefit From This Platform?
@@ -767,15 +752,9 @@ for i, user in enumerate(users):
 
         render_html(f"""
         <div class="user-card">
-
-            <div class="user-icon">
-                {user[0]}
-            </div>
-
+            <div class="user-icon">{user[0]}</div>
             <h3>{user[1]}</h3>
-
             <p>{user[2]}</p>
-
         </div>
         """)
 
@@ -783,23 +762,19 @@ st.write("")
 st.write("")
 
 
-# ==================================================
+# =========================================================
 # 11. CALL TO ACTION
-# ==================================================
+# =========================================================
 
 render_html("""
 <div class="cta">
-
-    <h2>
-        Explore Indonesia Through Data.
-    </h2>
+    <h2>Explore Indonesia Through Data.</h2>
 
     <p>
         Start exploring available market information,
         discover visual patterns, and gain new perspectives
         through Indonesia Economic Landscape.
     </p>
-
 </div>
 """)
 
@@ -814,27 +789,19 @@ if st.button(
     navigate_to("Market Overview")
 
 
-# ==================================================
+# =========================================================
 # 12. FOOTER
-# ==================================================
+# =========================================================
 
 render_html("""
 <div class="footer">
-
     <b>INDONESIA ECONOMIC LANDSCAPE</b>
-
     <br>
-
     Explore. Understand. Analyze.
-
     <br>
-
     An interactive platform for exploring
     economic and financial market information.
-
     <br><br>
-
     © 2026 Indonesia Economic Landscape
-
 </div>
 """)
